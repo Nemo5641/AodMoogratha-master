@@ -1,0 +1,105 @@
+{% extends "navBar.html"%}
+
+{%block content%}
+<div class="mx-5 my-4">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Table List</h1>
+        <div style="display: flex; align-items: center; gap: 25px; " class="mx-1">
+            
+            <form action="{{url_for('filtertable')}}" method="POST" style="display: flex; align-items: center; gap: 10px;">
+                <label for="filter" style="margin-right: 10px;">Show:</label>
+                <select name="filter" id="filter" class="form-select" style="width: auto;">
+                    <option value="All">All</option>
+                    <option value="Booked">Booked</option>
+                    <option value="UnBooked">Unbooked</option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">Confirm</button>
+            </form>
+
+            <form action="{{url_for('searchtable')}}" method="POST" class="d-flex" >
+                <input type="number" min="1" max="5" id="table" name="table" class="form-control me-2" placeholder="Search Table" aria-label="Search" >
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="container my-3">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+    <div class="container my-5">
+        <div class="row">
+            {% for table in display %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Table {{ table.tableNum }}</h5>
+                        <p class="card-text">
+                            Status: {% if table.status %}Booked{% else %}Available{% endif %}
+                        </p>
+                        <p class="card-text">Customer: {{ table.customerNum if table.status else "N/A" }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Book Table</h2>
+    
+        <form action="{{ url_for('_booktable') }}" method="POST" class="form-horizontal">
+
+            <div class="form-group row mb-3">
+                <label for="table" class="col-sm-3 col-form-label">Table Number:</label>
+                <div class="col-sm-9">
+                    <input type="number" id="table" name="table" class="form-control" min="1" max="5" placeholder="Enter a table number.." required>
+                </div>
+            </div>
+
+            <div class="form-group row mb-3">
+                <label for="customer" class="col-sm-3 col-form-label">Customer:</label>
+                <div class="col-sm-9">
+                    <input type="number" id="customer" name="customer" class="form-control" min="1" max="4" placeholder="Enter customer..." required>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success btn-block" style="width: 100%; font-size: 18px;">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Clear Table</h2>
+
+        <form action="{{ url_for('clear_table') }}" method="POST" class="form-horizontal">
+            <div class="form-group row mb-3">
+                <label for="clear_table" class="col-sm-3 col-form-label">Table Number:</label>
+                <div class="col-sm-9">
+                    <input type="number" id="table_clr" name="table_clr" class="form-control" min="1" max="5" placeholder="Enter a table number..." required>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-12">
+                    <button type="submit" class="btn btn-danger btn-block" style="width: 100%; font-size: 18px;" >
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+{%endblock%}
