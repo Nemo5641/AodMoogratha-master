@@ -1,4 +1,4 @@
-1.เช็คว่ามี Flask , reportlabในเครื่องไหม
+1.เช็คว่ามี Flask , reportlab ในเครื่องไหม
    เข้า command prompt พิมพ์ pip freeze
 2.ถ้าไม่มี Flask ให้ติดตั้ง Flask 
    พิมพ์ pip install Flask
@@ -9,5 +9,3 @@
   git clone https://github.com/Nottoeiei445/AodMoogratha.git
 4.รันไฟล์ app.py
 
-มีอะไรผิดพลาดโปรดแจ้ง....                                    	แอดมินอ๊อต
-			                 นุติพงษ์ เกิดด่าน
